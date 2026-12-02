@@ -1101,7 +1101,7 @@ dialog {
   background: var(--primary);
   color: var(--on-dark);
   display: grid;
-  grid-template-columns: 5fr 7fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
   padding-block: clamp(40px, 5vw, 80px);
@@ -1113,7 +1113,7 @@ dialog {
 }
 .studio-intro h1 {
   font-weight: 700;
-  font-size: clamp(64px, 6.4vw, 96px);
+  font-size: clamp(64px, 5.6vw, 88px);
   line-height: 0.98;
   letter-spacing: -0.065em;
 }
@@ -1205,3 +1205,5 @@ dialog {
     flex-direction: column;
   }
 }
+
+.cta .button.light { background: var(--accent); color: var(--primary); }
