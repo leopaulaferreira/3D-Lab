@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, useEffect } from "react";
@@ -22,8 +23,7 @@ export function Header() {
   return (
     <header>
       <Link className="logo" href="/">
-        {brand.shortName}
-        <span aria-hidden="true">.</span>
+        <Image src="/images/leomaker.svg" alt={brand.name} width={150} height={29} />
       </Link>
       <nav
         id="primary-navigation"

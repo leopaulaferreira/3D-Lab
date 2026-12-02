@@ -1,3 +1,4 @@
+import Image from "next/image";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
@@ -36,8 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer>
           <div>
             <Link className="logo" href="/">
-              {brand.shortName}
-              <span aria-hidden="true">.</span>
+              <Image src="/images/leomaker.svg" alt={brand.name} width={150} height={29} />
             </Link>
             <p>{brand.description}</p>
             <small>{brand.city}</small>
