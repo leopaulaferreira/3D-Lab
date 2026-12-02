@@ -1,49 +1,58 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/catalog";
-import { Heading, CTA } from "@/components/ui";
 import { Gallery } from "@/components/gallery";
+import { canonical } from "@/lib/seo";
 export const generateStaticParams = () =>
   projects.map((p) => ({ slug: p.slug }));
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  return { title: projects.find((p) => p.slug === slug)?.title };
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
+  return {
+    ...canonical(`/projetos/${slug}`),
+    title: project.title,
+    description: project.summary,
+  };
 }
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Study({ params }: Props) {
   const { slug } = await params;
-  const p = projects.find((p) => p.slug === slug);
-  if (!p) notFound();
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
   return (
-    <>
-      <section>
-        <Heading title={p.title} text={p.status} />
-        <div className="detail">
-          <Gallery name={p.title} images={p.images} />
-          <div>
-            <h2>Objetivo e conceito</h2>
-            <p>{p.description}</p>
-            <h2>Desenvolvimento</h2>
-            <p>
-              Exploração visual de curvas e camadas. Fabricação e testes físicos
-              pendentes.
-            </p>
-            <h2>Material proposto</h2>
-            <p>{p.materials.join(", ")}</p>
-            <h2>Desafios</h2>
-            <p>{p.challenges}</p>
-            <h2>Resultado</h2>
-            <p>{p.result}</p>
-          </div>
+    <section className="lab-archive">
+      <Link className="lab-back" href="/projetos">
+        <ArrowLeft size={16} aria-hidden /> Laboratório
+      </Link>
+      <div className="lab-study-title">
+        <span className="lab-kicker">
+          {project.category} / Estudo de forma
+        </span>
+        <h1>{project.title}</h1>
+      </div>
+      <div className="lab-study">
+        <div>
+          <Gallery images={project.images} name={project.title} />
         </div>
-      </section>
-      <CTA />
-    </>
+        <div className="lab-notes">
+          <h2>O desenho</h2>
+          <p>{project.description}</p>
+          <h2>Material e prototipagem</h2>
+          <p>
+            {project.materials.join(", ")}. {project.challenges}
+          </p>
+          <h2>Resultado visual</h2>
+          <p>{project.result} A ilustração foi criada com IA.</p>
+          <Link
+            className="lab-action"
+            href={`/personalizados?produto=${encodeURIComponent(project.title)}`}
+          >
+            Criar algo semelhante <ArrowUpRight size={18} aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

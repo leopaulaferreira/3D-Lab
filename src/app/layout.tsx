@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Header } from "@/components/navigation";
 import { brand, navigation } from "@/lib/config";
 import "./globals.css";
+import "./projetos/laboratorio.css";
 export const metadata: Metadata = {
   title: {
     default: `${brand.name} — ${brand.slogan}`,
