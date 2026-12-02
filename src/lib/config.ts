@@ -1,8 +1,9 @@
 export const brand = {
-  name: "Lableo 3D",
-  shortName: "lableo",
-  slogan: "Ideias que ganham forma.",
-  description: "Design, impressão 3D e personalização.",
+  name: "LeoMaker",
+  shortName: "leomaker",
+  slogan: "Ideias ganham forma.",
+  description: "Estúdio de design e fabricação digital.",
+  signature: "Da ideia à realidade.",
   city: "São Caetano do Sul — SP",
   domain: process.env.NEXT_PUBLIC_SITE_URL || "",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "",
@@ -14,7 +15,7 @@ export const navigation = [
   ["Início", "/"],
   ["Produtos", "/produtos"],
   ["Coleções", "/colecoes"],
-  ["Projetos", "/projetos"],
+  ["Laboratório", "/projetos"],
   ["Personalizados", "/personalizados"],
   ["Sobre", "/sobre"],
 ];

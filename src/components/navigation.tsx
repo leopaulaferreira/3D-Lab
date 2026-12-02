@@ -23,7 +23,7 @@ export function Header() {
     <header>
       <Link className="logo" href="/">
         {brand.shortName}
-        <span>3D</span>
+        <span aria-hidden="true">.</span>
       </Link>
       <nav
         id="primary-navigation"

@@ -37,7 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div>
             <Link className="logo" href="/">
               {brand.shortName}
-              <span>3D</span>
+              <span aria-hidden="true">.</span>
             </Link>
             <p>{brand.description}</p>
             <small>{brand.city}</small>
@@ -57,8 +57,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/privacidade">Política de privacidade</Link>
           </div>
           <div className="footer-bottom">
-            © {new Date().getFullYear()} {brand.name}. Ideias que ganham forma.
-            <span>Design com propósito. Feito em camadas.</span>
+            © {new Date().getFullYear()} {brand.name}. {brand.slogan}
+            <span>{brand.signature}</span>
           </div>
         </footer>
       </body>
