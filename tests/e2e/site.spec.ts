@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("navegação, produto, busca e estado vazio", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Ideias que ganham forma." }),
+    page.getByRole("heading", { name: "Ideias ganham forma." }),
   ).toBeVisible();
   await page
     .getByRole("link", { name: "Explorar produtos", exact: true })

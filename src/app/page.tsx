@@ -1,181 +1,125 @@
-import { canonical } from "@/lib/seo";
-export const metadata = canonical("/");
-import Link from "next/link";
 import Image from "next/image";
-import { collections, products, projects } from "@/data/catalog";
-import { CTA, Process, ProductGrid } from "@/components/ui";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { collections, products } from "@/data/catalog";
+import { Process, ProductGrid } from "@/components/ui";
 import { brand } from "@/lib/config";
+import { canonical } from "@/lib/seo";
+
+export const metadata = canonical("/");
+
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div>
-          <span className="eyebrow">DESIGN · CRIAÇÃO · IMPRESSÃO 3D</span>
-          <h1>
-            Ideias que
+      <section className="studio-hero">
+        <div className="studio-intro">
+          <span className="eyebrow">Design &amp; fabricação digital</span>
+          <h1 aria-label={brand.slogan}>
+            Ideias ganham
             <br />
-            ganham <em>forma.</em>
+            <em>forma.</em>
           </h1>
           <p>
-            Objetos criativos, decoração e peças personalizadas que transformam
-            ideias em algo único.
+            Objetos de design, miniaturas e peças personalizadas. Explore os
+            estudos do estúdio e as possibilidades de criar uma peça sua.
           </p>
           <div className="actions">
             <Link className="button" href="/produtos">
-              Explorar produtos
+              Explorar produtos <ArrowRight aria-hidden size={18} />
             </Link>
             <Link className="text-link" href="/personalizados">
-              Criar algo personalizado ↗
+              Criar sob medida
             </Link>
           </div>
-          <div className="hero-note">
-            <span>
-              Pequenos detalhes.
-              <br />
-              Novas possibilidades.
-            </span>
-            <span>{brand.city}</span>
-          </div>
         </div>
-        <div className="hero-art">
+        <figure className="studio-figure">
           <Image
-            src="/images/editorial.svg"
-            alt="Composição ilustrativa de vaso, cachepô e escultura em tons naturais"
-            fill
+            src="/images/industrial/vasos.webp"
+            alt="Estudo ilustrativo de dois vasos com relevos horizontais, um areia e outro terracota"
+            width={1278}
+            height={528}
+            sizes="(max-width: 760px) 100vw, 56vw"
             preload
-            sizes="(max-width: 760px) 100vw, 50vw"
           />
-          <div className="art-label">
-            <span>ESTUDOS DE FORMA · LABLEO 3D</span>
-            <strong>Objetos para habitar a sua imaginação.</strong>
-          </div>
-          <span className="art-disclaimer">
-            Ilustração conceitual · peças não fabricadas
-          </span>
-        </div>
+          <figcaption>
+            Estudo de forma <span>Ilustração conceitual</span>
+          </figcaption>
+        </figure>
       </section>
-      <div className="ribbon">
-        Design autoral em desenvolvimento <span>✳</span> Personalização com
-        intenção <span>✳</span> Feito camada por camada
-      </div>
       <section>
         <div className="section-title">
           <div>
-            <span className="eyebrow">ENCONTRE SEU UNIVERSO</span>
-            <h2>Explore nossas coleções</h2>
+            <span className="eyebrow">Coleções</span>
+            <h2>Encontre sua próxima criação.</h2>
           </div>
-          <Link href="/colecoes">Ver todas ↗</Link>
+          <Link href="/colecoes">Ver coleções ↗</Link>
         </div>
         <div className="collections">
           {collections.map((c) => (
-            <Link href={`/colecoes/${c.slug}`} key={c.id}>
+            <Link key={c.id} href={`/colecoes/${c.slug}`}>
               <Image
                 src={c.coverImage}
+                width={680}
+                height={520}
                 alt={`Ilustração da coleção ${c.name}`}
-                width={600}
-                height={600}
+                sizes="(max-width: 760px) 44vw, 22vw"
               />
-              <h3>{c.name} ↗</h3>
+              <h3>
+                {c.name} <ArrowUpRight aria-hidden size={18} />
+              </h3>
               <p>{c.description}</p>
             </Link>
           ))}
         </div>
       </section>
-      <section>
+      <section className="studio-selection">
         <div className="section-title">
           <div>
-            <span className="eyebrow">UM POUCO DO QUE IMAGINAMOS</span>
+            <span className="eyebrow">Catálogo demonstrativo</span>
             <h2>Peças para descobrir</h2>
           </div>
-          <Link href="/produtos">Explorar catálogo ↗</Link>
+          <Link href="/produtos">Ver catálogo ↗</Link>
         </div>
-        <p className="notice">
-          Catálogo demonstrativo. Ilustrações conceituais, sem estoque ou
-          fabricação confirmados.
-        </p>
-        <ProductGrid items={products.slice(0, 4)} />
+        <ProductGrid items={products.filter((p) => p.featured)} />
       </section>
       <section className="manifesto">
-        <div className="process-art">
+        <figure className="studio-process">
           <Image
-            src="/images/study-0.svg"
-            alt="Estudo vetorial de forma e textura em camadas"
-            width={600}
-            height={600}
+            src="/images/industrial/processo.webp"
+            width={1350}
+            height={630}
+            alt="Ilustração de uma impressora depositando camadas de material"
+            sizes="(max-width: 760px) 90vw, 44vw"
           />
-          <span>Do desenho à matéria. Uma camada de cada vez.</span>
-        </div>
+          <figcaption>Fabricação por camadas · ilustração</figcaption>
+        </figure>
         <div>
-          <span className="eyebrow">DESIGN ENCONTRA TECNOLOGIA</span>
-          <h2>
-            Da ideia
-            <br />
-            ao objeto.
-          </h2>
+          <span className="eyebrow">Nosso processo</span>
+          <h2>Design em cada camada.</h2>
           <p>
-            Acreditamos nos objetos que trazem personalidade para a vida. Uma
-            curva, uma textura, uma solução simples: tudo começa com um olhar
-            curioso.
+            O desenho define a silhueta. A modelagem dá volume. A impressão
+            constrói a peça, camada por camada. Conheça os estudos que orientam
+            esse trabalho.
           </p>
-          <p>
-            Com design, modelagem e impressão 3D, exploramos maneiras de
-            transformar o digital em algo que você pode tocar.
-          </p>
-          <Link className="text-link" href="/sobre">
-            Conheça o estúdio ↗
+          <Link href="/projetos" className="text-link">
+            Conheça o laboratório ↗
           </Link>
         </div>
       </section>
-      <section className="custom">
-        <span className="eyebrow">FEITO PARA A SUA IDEIA</span>
-        <h2>
-          Você imagina.
-          <br />A gente cria.
-        </h2>
-        <p>
-          Tem uma ideia, uma medida específica ou um objeto que gostaria de
-          personalizar? Conte o que você precisa.
-        </p>
-        <div className="pills">
-          <span>Objetos com nome</span>
-          <span>Peças sob medida</span>
-          <span>Projetos especiais</span>
-        </div>
-        <Link className="button" href="/personalizados">
-          Solicitar projeto
-        </Link>
-      </section>
-      <section>
-        <div className="section-title">
-          <h2>Ideias em desenvolvimento</h2>
-          <Link href="/projetos">Conhecer estudos ↗</Link>
-        </div>
-        <p>
-          Nosso espaço de experimentação. Por enquanto, apresentamos conceitos
-          demonstrativos.
-        </p>
-        <Link
-          className="project-feature"
-          href={`/projetos/${projects[0].slug}`}
-        >
-          <Image
-            src={projects[0].images[0]}
-            alt="Estudo ilustrativo de curvas"
-            width={600}
-            height={600}
-          />
-          <div>
-            <span className="eyebrow">
-              CONCEITO DEMONSTRATIVO · PLA PROPOSTO
-            </span>
-            <h2>{projects[0].title}</h2>
-            <p>{projects[0].summary}</p>
-            <span>Explorar o conceito ↗</span>
-          </div>
-        </Link>
-      </section>
       <Process />
-      <CTA />
+      <section className="studio-order">
+        <div>
+          <span className="eyebrow">Projetos personalizados</span>
+          <h2>
+            Tem uma ideia?
+            <br />
+            Vamos dar forma a ela.
+          </h2>
+        </div>
+        <Link className="button light" href="/personalizados">
+          Iniciar um projeto <ArrowRight size={18} aria-hidden />
+        </Link>
+      </section>
     </>
   );
 }

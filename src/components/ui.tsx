@@ -6,7 +6,6 @@ import { money } from "@/lib/config";
 export function Heading({ title, text }: { title: string; text?: string }) {
   return (
     <div className="heading">
-      <span className="eyebrow">OBJETOS COM INTENÇÃO</span>
       <h1>{title}</h1>
       {text && <p>{text}</p>}
     </div>

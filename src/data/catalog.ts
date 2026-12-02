@@ -51,7 +51,7 @@ export const categories = [
   },
   {
     id: "miniaturas",
-    name: "Miniaturas",
+    name: "Miniaturas e colecionáveis",
     description: "Pequenos universos, grandes detalhes.",
   },
   {
@@ -109,7 +109,7 @@ export const products: Product[] = names.map((name, i) => ({
 export const collections: Collection[] = categories.map((c, i) => ({
   ...c,
   slug: c.id,
-  coverImage: `/images/study-${[0, 5, 9, 3][i]}.svg`,
+  coverImage: `/images/industrial/${["decoracao", "colecionaveis", "acessorios", "personalizados"][i]}.webp`,
   productIds: products.filter((p) => p.categoryId === c.id).map((p) => p.id),
 }));
 export const projects: Project[] = [
