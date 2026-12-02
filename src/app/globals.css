@@ -1114,7 +1114,7 @@ dialog {
 }
 .studio-figure img {
   width: 100%;
-  aspect-ratio: 1.72;
+  aspect-ratio: 1.5;
   object-fit: contain;
 }
 .studio-figure figcaption,

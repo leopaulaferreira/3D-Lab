@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { collections, products } from "@/data/catalog";
+import { collections, products, projects } from "@/data/catalog";
 import { Process, ProductGrid } from "@/components/ui";
 import { brand } from "@/lib/config";
 import { canonical } from "@/lib/seo";
@@ -34,15 +34,18 @@ export default function Home() {
         </div>
         <figure className="studio-figure">
           <Image
-            src="/images/industrial/vasos.webp"
-            alt="Estudo ilustrativo de dois vasos com relevos horizontais, um areia e outro terracota"
-            width={1278}
-            height={528}
+            src={projects[0].images[0]}
+            alt="Estudo ilustrativo de dois vasos com relevos em espiral, um areia e outro terracota"
+            width={1536}
+            height={1024}
             sizes="(max-width: 760px) 100vw, 56vw"
             preload
           />
           <figcaption>
-            Estudo de forma <span>Ilustração conceitual</span>
+            <Link href={`/projetos/${projects[0].slug}`}>
+              {projects[0].title} ↗
+            </Link>{" "}
+            <span>Imagem conceitual · IA</span>
           </figcaption>
         </figure>
       </section>
