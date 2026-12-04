@@ -57,7 +57,6 @@ export default function About() {
           sizes="(max-width: 1168px) 94vw, 1120px"
           preload
         />
-        <figcaption>Bancada ilustrativa · imagem criada com IA</figcaption>
       </figure>
       <section className="about-story">
         <h2>Entre o digital e o real.</h2>
@@ -94,7 +93,6 @@ export default function About() {
             </figure>
           ))}
         </div>
-        <small>Estudos ilustrativos criados com IA.</small>
       </section>
       <section>
         <h2>Do projeto à peça.</h2>
