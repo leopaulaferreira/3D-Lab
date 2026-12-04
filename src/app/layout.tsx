@@ -58,7 +58,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/privacidade">Política de privacidade</Link>
           </div>
           <div className="footer-bottom">
-            © {new Date().getFullYear()} {brand.name}. {brand.slogan}
+            © {new Date().getFullYear()} {brand.name}. Todos os direitos reservados.
             <span>{brand.signature}</span>
           </div>
         </footer>
