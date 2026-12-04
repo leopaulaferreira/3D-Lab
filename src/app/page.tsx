@@ -88,24 +88,27 @@ export default function Home() {
       <section className="manifesto">
         <figure className="studio-process">
           <Image
-            src="/images/industrial/processo.webp"
-            width={1350}
-            height={630}
-            alt="Ilustração de uma impressora depositando camadas de material"
+            src="/images/industrial/impressao-em-camadas.webp"
+            width={1600}
+            height={900}
+            alt="Bico de impressora 3D depositando filamento sobre uma peça laranja com relevos em espiral"
             sizes="(max-width: 760px) 90vw, 44vw"
           />
-          <figcaption>Fabricação por camadas · ilustração</figcaption>
         </figure>
         <div>
           <span className="eyebrow">Nosso processo</span>
-          <h2>Design em cada camada.</h2>
+          <h2>Da ideia à peça.</h2>
           <p>
-            O desenho define a silhueta. A modelagem dá volume. A impressão
-            constrói a peça, camada por camada. Conheça os estudos que orientam
-            esse trabalho.
+            Cada projeto começa com uma intenção. A geometria, as dimensões, o
+            material e o acabamento são decisões que definem não apenas a
+            aparência de uma peça, mas também a sua função.
+          </p>
+          <p>
+            É nesse encontro entre design e fabricação que a LeoMaker desenvolve
+            suas criações.
           </p>
           <Link href="/projetos" className="text-link">
-            Conheça o laboratório ↗
+            Explore nosso laboratório ↗
           </Link>
         </div>
       </section>
