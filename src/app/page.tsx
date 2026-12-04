@@ -97,7 +97,7 @@ export default function Home() {
         </figure>
         <div>
           <span className="eyebrow">Nosso processo</span>
-          <h2>Da ideia à peça.</h2>
+          <h2>Criação</h2>
           <p>
             Cada projeto começa com uma intenção. A geometria, as dimensões, o
             material e o acabamento são decisões que definem não apenas a
