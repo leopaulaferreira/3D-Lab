@@ -59,7 +59,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="footer-bottom">
             © {new Date().getFullYear()} {brand.name}. Todos os direitos reservados.
-            <span>{brand.signature}</span>
           </div>
         </footer>
       </body>
