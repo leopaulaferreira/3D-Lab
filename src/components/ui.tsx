@@ -78,8 +78,7 @@ export function Process() {
   return (
     <section>
       <div className="section-title">
-        <h2>Da sua ideia ao seu espaço.</h2>
-        <span>COMO FUNCIONA</span>
+        <h2>Como funciona</h2>
       </div>
       <Reveal>
         <div className="steps">

@@ -106,10 +106,17 @@ export const products: Product[] = names.map((name, i) => ({
     "Evite calor e sol direto. Limpe com pano macio. Uso decorativo; contato com alimentos e estanqueidade não validados.",
   createdAt: "2026-11-18",
 }));
-export const collections: Collection[] = categories.map((c, i) => ({
+const collectionCovers: Record<string, string> = {
+  vasos: "/images/sobre/decoracao.webp",
+  miniaturas: "/images/sobre/miniaturas.webp",
+  acessorios: "/images/sobre/funcionalidade.webp",
+  presentes: "/images/industrial/personalizados.webp",
+};
+
+export const collections: Collection[] = categories.map((c) => ({
   ...c,
   slug: c.id,
-  coverImage: `/images/industrial/${["decoracao", "colecionaveis", "acessorios", "personalizados"][i]}.webp`,
+  coverImage: collectionCovers[c.id],
   productIds: products.filter((p) => p.categoryId === c.id).map((p) => p.id),
 }));
 export const projects: Project[] = [

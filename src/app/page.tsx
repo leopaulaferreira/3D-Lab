@@ -20,8 +20,7 @@ export default function Home() {
             <em>forma.</em>
           </h1>
           <p>
-            Objetos de design, miniaturas e peças personalizadas. Explore os
-            estudos do estúdio e as possibilidades de criar uma peça sua.
+            Objetos que decoram, organizam e transformam o cotidiano.
           </p>
           <div className="actions">
             <Link className="button" href="/produtos">
@@ -70,7 +69,6 @@ export default function Home() {
               <h3>
                 {c.name} <ArrowUpRight aria-hidden size={18} />
               </h3>
-              <p>{c.description}</p>
             </Link>
           ))}
         </div>

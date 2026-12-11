@@ -101,7 +101,6 @@ export default async function Catalog({
       </details>
       <div className="catalog-result">
         <p>{items.length} conceitos encontrados</p>
-        <span>Feitos para inspirar. Personalizados para você.</span>
       </div>
       <ProductGrid items={items} />
     </section>
