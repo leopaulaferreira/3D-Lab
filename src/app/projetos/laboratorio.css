@@ -107,23 +107,11 @@
 .lab-spec dd {
   color: inherit;
 }
-.lab-action,
 .lab-back {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   min-height: 44px;
-}
-.lab-action {
-  font-size: 14px;
-  font-weight: 600;
-  background: var(--accent);
-  color: var(--primary);
-  padding: 12px 18px;
-  border-radius: 3px;
-}
-.lab-action:hover {
-  background: #ff8c39;
 }
 .lab-back {
   font-size: 14px;

@@ -77,7 +77,7 @@ export default async function Laboratory({
               <dt>Etapa</dt>
               <dd>Conceito visual</dd>
             </dl>
-            <Link className="lab-action" href={`/projetos/${project.slug}`}>
+            <Link className="button" href={`/projetos/${project.slug}`}>
               Abrir estudo <ArrowUpRight size={18} aria-hidden />
             </Link>
           </div>

@@ -46,7 +46,7 @@ export default async function Study({ params }: Props) {
           <h2>Resultado visual</h2>
           <p>{project.result} A ilustração foi criada com IA.</p>
           <Link
-            className="lab-action"
+            className="button"
             href={`/personalizados?produto=${encodeURIComponent(project.title)}`}
           >
             Criar algo semelhante <ArrowUpRight size={18} aria-hidden />
